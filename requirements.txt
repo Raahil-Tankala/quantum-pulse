@@ -1,0 +1,6 @@
+streamlit
+yfinance
+feedparser
+google-genai
+python-dotenv
+pandas
