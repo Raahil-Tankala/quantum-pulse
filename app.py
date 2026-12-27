@@ -107,6 +107,14 @@ topic = st.text_input("Filter by Quantum Topic (optional):", placeholder="e.g. I
 Clean_topic = topic.strip()
 Encoded = urllib.parse.quote_plus(Clean_topic)
 
+# def Chatting(content: str):
+#     input = st.text_input("AI Chat Bot:", placeholder="Ask a question")
+#     try: 
+#         response = client.models.generate_content(model="gemini-3.5-flash-lite", contents=content, config=types.GenerateContentConfig(system_instruction="Here is a user input for you to respond to:" + input, temperature=0.3)).text
+#         return response
+#     except errors.ServerError:
+#         return "AI service temporarily busy, try again"
+
 if Encoded == "":
     if not fetch_papers("https://export.arxiv.org/api/query?search_query=cat:quant-ph&sortBy=submittedDate&sortOrder=descending&max_results=5").entries:
        st.info("No quantum papers matched your search.")
@@ -116,7 +124,10 @@ if Encoded == "":
             st.write(entry.summary)
             if st.button("Analysis of " + entry.title):
                 Summary = summerizer(content)
+                # chat_info = "article title:" + entry.title + ", Article abstract:" + entry.summary + Summary
                 st.session_state["summaries"][entry.id] = Summary
+                # if st.button("Chat Bot for" + entry.title):
+                    # Chatting(chat_info)
             if entry.id in st.session_state["summaries"]:
                 st.markdown(st.session_state["summaries"][entry.id])
             st.markdown(f"[Read Full Paper on arXiv]({entry.link})")
@@ -129,7 +140,10 @@ elif Filter == "Title":
             st.write(entry.summary)
             if st.button("Analysis of " + entry.title):
                 Summary = summerizer(content)
+                # chat_info = "article title:" + entry.title + ", Article abstract:" + entry.summary + Summary
                 st.session_state["summaries"][entry.id] = Summary
+                # if st.button("Chat Bot for" + entry.title):
+                    # Chatting(chat_info)
             if entry.id in st.session_state["summaries"]:
                 st.markdown(st.session_state["summaries"][entry.id])
             st.markdown(f"[Read Full Paper on arXiv]({entry.link})")
@@ -142,7 +156,10 @@ elif Filter == "Author":
             st.write(entry.summary)
             if st.button("Analysis of " + entry.title):
                 Summary = summerizer(content)
+                # chat_info = "article title:" + entry.title + ", Article abstract:" + entry.summary + Summary
                 st.session_state["summaries"][entry.id] = Summary
+                # if st.button("Chat Bot for" + entry.title):
+                    # Chatting(chat_info)
             if entry.id in st.session_state["summaries"]:
                 st.markdown(st.session_state["summaries"][entry.id])
             st.markdown(f"[Read Full Paper on arXiv]({entry.link})")
